@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaGuard - Water Monitoring</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef5fa;
+    color: #17324d;
+}
+
+header {
+    background: #075985;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.card h2 {
+    color: #0369a1;
+}
+
+.status {
+    font-size: 22px;
+    font-weight: bold;
+    color: #16a34a;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 8px;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+.panel {
+    background: white;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💧 AquaGuard</h1>
+    <p>IoT Based Water Leakage Detection System</p>
+</header>
+
+<div class="container">
+
+    <h2>Monitoring Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Sensor 1</h2>
+            <p class="status" id="sensor1">Waiting</p>
+        </div>
+
+        <div class="card">
+            <h2>Sensor 2</h2>
+            <p class="status" id="sensor2">Waiting</p>
+        </div>
+
+        <div class="card">
+            <h2>ESP32 Connection</h2>
+            <p class="status" id="connection">Not Connected</p>
+        </div>
+
+        <div class="card">
+            <h2>LED Status</h2>
+            <p class="status" id="led">OFF</p>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h2>Water Leakage Status</h2>
+        <h3 id="leakage">Waiting for Sensor Data...</h3>
+        <button onclick="checkSystem()">Check System</button>
+        <button onclick="resetSystem()">Reset Display</button>
+    </div>
+
+    <div class="panel">
+        <h2>Project Information</h2>
+        <p>Project: AquaGuard</p>
+        <p>Controller: ESP32</p>
+        <p>Technology: Java, IoT, HTML, CSS, JavaScript</p>
+        <p>Purpose: Water Leakage Detection and Monitoring</p>
+    </div>
+
+</div>
+
+<footer>
+    AquaGuard Water Monitoring System | 2026
+</footer>
+
+<script>
+
+function checkSystem() {
+
+    document.getElementById("sensor1").innerText = "Demo Mode";
+    document.getElementById("sensor2").innerText = "Demo Mode";
+    document.getElementById("connection").innerText = "Demo Only";
+    document.getElementById("led").innerText = "OFF";
+
+    document.getElementById("leakage").innerText =
+    "Dashboard Loaded Successfully";
+
+}
+
+function resetSystem() {
+
+    document.getElementById("sensor1").innerText = "Waiting";
+    document.getElementById("sensor2").innerText = "Waiting";
+    document.getElementById("connection").innerText = "Not Connected";
+    document.getElementById("led").innerText = "OFF";
+
+    document.getElementById("leakage").innerText =
+    "Waiting for Sensor Data...";
+
+}
+
+</script>
+
+</body>
+</html>
