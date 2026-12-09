@@ -3,89 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AquaGuard - Water Monitoring</title>
+<title>AquaGuard Dashboard</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #eef5fa;
-    color: #17324d;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef6f8;
+  color: #123b55;
 }
-
 header {
-    background: #075985;
-    color: white;
-    padding: 25px;
-    text-align: center;
+  background: #073b78;
+  color: white;
+  text-align: center;
+  padding: 25px;
 }
-
-header h1 {
-    margin: 0;
-    font-size: 30px;
+header h1 { margin: 0; }
+main {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 15px;
 }
-
-.container {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 15px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    text-align: center;
-    box-shadow: 0 3px 12px #0001;
-}
-
-.card h2 {
-    color: #0369a1;
-}
-
-.status {
-    font-size: 22px;
-    font-weight: bold;
-    color: #16a34a;
-}
-
 button {
-    background: #0284c7;
-    color: white;
-    border: none;
-    padding: 13px 25px;
-    border-radius: 8px;
-    cursor: pointer;
-    margin: 8px;
-    font-size: 15px;
+  background: #079bd0;
+  color: white;
+  border: none;
+  padding: 13px 24px;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
 }
-
-button:hover {
-    background: #0369a1;
+button:disabled { opacity: .6; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 25px;
 }
-
-.panel {
-    background: white;
-    margin-top: 25px;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 3px 12px #0001;
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 10px #ccd8df;
 }
-
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #64748b;
+.card h3 { color: #0873a5; }
+.status {
+  font-size: 21px;
+  font-weight: bold;
+  color: #198754;
+}
+#leak {
+  margin-top: 25px;
+  padding: 22px;
+  background: white;
+  border-radius: 12px;
+  font-size: 20px;
+  text-align: center;
+}
+@media(max-width:600px) {
+  .grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -93,85 +70,160 @@ footer {
 <body>
 
 <header>
-    <h1>💧 AquaGuard</h1>
-    <p>IoT Based Water Leakage Detection System</p>
+  <h1>💧 AquaGuard</h1>
+  <p>IoT Based Water Leakage Detection System</p>
 </header>
 
-<div class="container">
+<main>
 
-    <h2>Monitoring Dashboard</h2>
+<h2>Monitoring Dashboard</h2>
 
-    <div class="cards">
+<button id="connectBtn" onclick="connectESP32()">
+  Connect ESP32
+</button>
 
-        <div class="card">
-            <h2>Sensor 1</h2>
-            <p class="status" id="sensor1">Waiting</p>
-        </div>
+<button id="disconnectBtn" onclick="disconnectESP32()" disabled>
+  Disconnect
+</button>
 
-        <div class="card">
-            <h2>Sensor 2</h2>
-            <p class="status" id="sensor2">Waiting</p>
-        </div>
+<div class="grid">
 
-        <div class="card">
-            <h2>ESP32 Connection</h2>
-            <p class="status" id="connection">Not Connected</p>
-        </div>
+  <div class="card">
+    <h3>Sensor 1</h3>
+    <div class="status" id="sensor1">Waiting</div>
+  </div>
 
-        <div class="card">
-            <h2>LED Status</h2>
-            <p class="status" id="led">OFF</p>
-        </div>
+  <div class="card">
+    <h3>Sensor 2</h3>
+    <div class="status" id="sensor2">Waiting</div>
+  </div>
 
-    </div>
+  <div class="card">
+    <h3>ESP32 Connection</h3>
+    <div class="status" id="esp32">Not Connected</div>
+  </div>
 
-    <div class="panel">
-        <h2>Water Leakage Status</h2>
-        <h3 id="leakage">Waiting for Sensor Data...</h3>
-        <button onclick="checkSystem()">Check System</button>
-        <button onclick="resetSystem()">Reset Display</button>
-    </div>
-
-    <div class="panel">
-        <h2>Project Information</h2>
-        <p>Project: AquaGuard</p>
-        <p>Controller: ESP32</p>
-        <p>Technology: Java, IoT, HTML, CSS, JavaScript</p>
-        <p>Purpose: Water Leakage Detection and Monitoring</p>
-    </div>
+  <div class="card">
+    <h3>LED Status</h3>
+    <div class="status" id="led">OFF</div>
+  </div>
 
 </div>
 
-<footer>
-    AquaGuard Water Monitoring System | 2026
-</footer>
+<div id="leak">
+  <h3>Water Leakage Status</h3>
+  <div id="leakStatus">Waiting for Sensor Data...</div>
+</div>
+
+</main>
 
 <script>
+let port = null;
+let reader = null;
+let keepReading = false;
 
-function checkSystem() {
+async function connectESP32() {
+  try {
+    if (!("serial" in navigator)) {
+      alert("Please use Google Chrome or Microsoft Edge.");
+      return;
+    }
 
-    document.getElementById("sensor1").innerText = "Demo Mode";
-    document.getElementById("sensor2").innerText = "Demo Mode";
-    document.getElementById("connection").innerText = "Demo Only";
-    document.getElementById("led").innerText = "OFF";
+    port = await navigator.serial.requestPort();
 
-    document.getElementById("leakage").innerText =
-    "Dashboard Loaded Successfully";
+    await port.open({ baudRate: 115200 });
 
+    keepReading = true;
+
+    document.getElementById("connectBtn").disabled = true;
+    document.getElementById("disconnectBtn").disabled = false;
+
+    readESP32();
+
+  } catch (error) {
+    alert("Connection Error: " + error.message);
+  }
 }
 
-function resetSystem() {
+async function readESP32() {
+  const decoder = new TextDecoder();
+  let buffer = "";
 
-    document.getElementById("sensor1").innerText = "Waiting";
-    document.getElementById("sensor2").innerText = "Waiting";
-    document.getElementById("connection").innerText = "Not Connected";
-    document.getElementById("led").innerText = "OFF";
+  try {
+    while (port && port.readable && keepReading) {
+      reader = port.readable.getReader();
 
-    document.getElementById("leakage").innerText =
-    "Waiting for Sensor Data...";
+      try {
+        while (keepReading) {
+          const { value, done } = await reader.read();
 
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+
+          let lines = buffer.split("\n");
+          buffer = lines.pop();
+
+          for (let line of lines) {
+            line = line.trim();
+
+            if (!line.startsWith("{")) continue;
+
+            try {
+              const data = JSON.parse(line);
+
+              document.getElementById("esp32").innerText =
+                "Connected";
+
+              document.getElementById("sensor1").innerText =
+                data.sensor1 === "WATER"
+                  ? "Water Detected" : "Normal";
+
+              document.getElementById("sensor2").innerText =
+                data.sensor2 === "WATER"
+                  ? "Water Detected" : "Normal";
+
+              document.getElementById("led").innerText =
+                data.led;
+
+              document.getElementById("leakStatus").innerText =
+                data.leakage === "DETECTED"
+                  ? "⚠ WATER LEAKAGE DETECTED!"
+                  : "✓ No Water Leakage";
+
+            } catch (e) {
+              console.log("Invalid data", line);
+            }
+          }
+        }
+      } finally {
+        reader.releaseLock();
+        reader = null;
+      }
+    }
+  } catch (error) {
+    console.log("Serial error:", error);
+  } finally {
+    if (port) {
+      try { await port.close(); } catch(e) {}
+      port = null;
+    }
+
+    document.getElementById("esp32").innerText =
+      "Not Connected";
+
+    document.getElementById("connectBtn").disabled = false;
+    document.getElementById("disconnectBtn").disabled = true;
+  }
 }
 
+async function disconnectESP32() {
+  keepReading = false;
+
+  if (reader) {
+    try { await reader.cancel(); } catch(e) {}
+  }
+}
 </script>
 
 </body>
